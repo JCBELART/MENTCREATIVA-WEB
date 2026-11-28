@@ -650,6 +650,20 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:12px;height:12px;backgroun
 html::-webkit-scrollbar-thumb,body::-webkit-scrollbar-thumb{background:#ec9712;border:2px solid #f2f2f2;border-radius:6px}
 html::-webkit-scrollbar-track,body::-webkit-scrollbar-track{background:#f2f2f2}
 </style>
+<style id="ment-home-scrollbar-fix">
+@media (min-width:761px){
+#pageBackground_axdf2,
+#bgLayers_pageBackground_axdf2,
+#bgMedia_pageBackground_axdf2,
+#img_pageBackground_axdf2,
+#img_pageBackground_axdf2 img{min-width:0!important;max-width:100%!important}
+#pageBackground_axdf2{width:calc(100% - 15px)!important;right:15px!important}
+#bgLayers_pageBackground_axdf2,
+#bgMedia_pageBackground_axdf2,
+#img_pageBackground_axdf2,
+#img_pageBackground_axdf2 img{width:100%!important}
+}
+</style>
 </head>
 <body class='' >
 
