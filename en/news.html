@@ -509,6 +509,20 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:12px;height:12px;backgroun
 html::-webkit-scrollbar-thumb,body::-webkit-scrollbar-thumb{background:#ec9712;border:2px solid #f2f2f2;border-radius:6px}
 html::-webkit-scrollbar-track,body::-webkit-scrollbar-track{background:#f2f2f2}
 </style>
+<style id="ment-bg-scrollbar-fix">
+@media (min-width:761px){
+#pageBackground_hjy2a,
+#bgLayers_pageBackground_hjy2a,
+#bgMedia_pageBackground_hjy2a,
+#img_pageBackground_hjy2a,
+#img_pageBackground_hjy2a img{min-width:0!important;max-width:100%!important}
+#pageBackground_hjy2a{width:calc(100% - 15px)!important;right:15px!important}
+#bgLayers_pageBackground_hjy2a,
+#bgMedia_pageBackground_hjy2a,
+#img_pageBackground_hjy2a,
+#img_pageBackground_hjy2a img{width:100%!important}
+}
+</style>
 </head>
 <body class='' ><h1 style="position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important">NEWS</h1>
 
