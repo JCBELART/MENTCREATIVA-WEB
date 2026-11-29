@@ -473,23 +473,31 @@ nav.hImYkx ol.RLaZ7p li a.v1smN8,a.v1smN8{width:24px!important;height:24px!impor
 </style>
 <style id="ment-scrollbar">
 html{scrollbar-gutter:stable}
-body{scrollbar-width:auto;scrollbar-color:#ec9712 #f2f2f2;scrollbar-gutter:stable}
-html::-webkit-scrollbar,body::-webkit-scrollbar{width:12px;height:12px;background:#f2f2f2}
-html::-webkit-scrollbar-thumb,body::-webkit-scrollbar-thumb{background:#ec9712;border:2px solid #f2f2f2;border-radius:6px}
-html::-webkit-scrollbar-track,body::-webkit-scrollbar-track{background:#f2f2f2}
+body{scrollbar-gutter:stable}
 </style>
 <style id="ment-white-bg">
 html,body{background:#fff!important}
 #BACKGROUND_GROUP{display:none!important}
+#SITE_HEADER .EaoiSu{background:#fff!important}
 </style>
-</head>
-<body class='' ><h1 style="position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important">IMPRESSION 3D</h1>
-
-
-
-
-<!--pageHtmlEmbeds.bodyStart start-->
-<script type="wix/htmlEmbeds" id="pageHtmlEmbeds.bodyStart start"></script>
+<script id="ment-white-header-text">
+(function(){
+  function fix(){
+    var h=document.getElementById('SITE_HEADER');
+    if(!h)return;
+    var all=h.querySelectorAll('*');
+    for(var i=0;i<all.length;i++){
+      var e=all[i];
+      if(e.children.length||!(e.textContent||'').trim()||e.getAttribute('data-ment-white-header'))continue;
+      var c=getComputedStyle(e).color;
+      e.setAttribute('data-ment-white-header','1');
+      e.style.setProperty('color',c==='rgb(250, 149, 19)'?'#b85f00':'#575757','important');
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
+  window.addEventListener('load',fix);
+})();
+</script>
 
 <script type="wix/htmlEmbeds" id="pageHtmlEmbeds.bodyStart end"></script>
 <!--pageHtmlEmbeds.bodyStart end-->
