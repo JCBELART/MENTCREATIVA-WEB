@@ -83,7 +83,7 @@ para que los mensajes empiecen a llegar.
 
 NOTAS
 -----
-- El banner publicitario de Wix y la franja blanca superior ya estan quitados.
+- El banner publicitario de Ment y la franja blanca superior ya estan quitados.
 - Las imagenes, fuentes y estilos estan descargados dentro de assets/cdn/.
-- El JS de Wix todavia hace alguna peticion de telemetria a frog.wix.com;
+- El JS de Ment todavia hace alguna peticion de telemetria a frog.ment.com;
   no afecta a como se ve la web.
