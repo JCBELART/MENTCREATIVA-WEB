@@ -436,22 +436,35 @@ body{scrollbar-gutter:stable}
 .mc-btn{min-width:120px;padding:11px 16px;border:2px solid #007a68;background:#007a68;color:#fff;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-radius:4px;cursor:pointer;font-family:inherit;}
 .mc-btn:hover{background:#00604f;border-color:#00604f;}
 .mc-btn:focus-visible{outline:3px solid #ffb300;outline-offset:2px;}
-.mc-panel{display:none;width:100%;max-width:520px;border-top:1px solid #e2e2e2;padding-top:10px;}
+.mc-panel{display:none;width:100%;max-width:520px;border-top:1px solid #e2e2e2;padding-top:10px;text-align:center;}
 .mc-panel.mc-open{display:block;}
-.mc-check{display:flex;gap:8px;align-items:center;justify-content:center;font-size:13px;color:#333;margin:6px 0;cursor:pointer;}
+.mc-check{display:flex;gap:8px;align-items:center;justify-content:center;font-size:13px;color:#333;margin:6px 0;cursor:pointer;text-align:center;}
 .mc-check input{width:16px;height:16px;cursor:pointer;}
 .mc-save{display:block;margin:8px auto 0;padding:10px 16px;border:2px solid #007a68;background:#fff;color:#007a68;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-radius:4px;cursor:pointer;font-family:inherit;}
 .mc-save:hover{background:#f0f7f5;}
 .mc-save:focus-visible{outline:3px solid #ffb300;outline-offset:2px;}
 @media(max-width:640px){.mc-inner{padding:12px 14px;gap:10px;}.mc-btn{flex:1 1 30%;min-width:0;padding:11px 6px;font-size:12px;}}
 </style>
-<div id="ment-cookie-banner" role="dialog" aria-label="Avís de cookies de MENT CREATIVA">
+<div id="ment-cookie-banner" role="dialog" aria-label="Av?s de cookies de MENT CREATIVA">
   <div class="mc-inner">
     <div class="mc-txt">
       <p class="mc-title">UTILITZEM COOKIES</p>
-      <p class="mc-desc">MENT CREATIVA utilitza cookies pròpies i de tercers per millorar la teva experiència de navegació, obtenir estadístiques d'ús i, amb el teu consentiment, per a publicitat. Pots acceptar-les totes, rebutjar-les o configurar les teves preferències.</p>
-      <p class="mc-links"><a href="/ca/cookies.html">Política de Cookies</a><span class="mc-sep">·</span><a href="/ca/privacitat.html">Política de Privacitat</a></p>
+      <p class="mc-desc">MENT CREATIVA utilitza galetes pr?pies i de tercers per millorar la teva experi?ncia de navegaci?, obtenir estad?stiques d'?s i, amb el teu consentiment, per a publicitat. Pots acceptar-les totes, rebutjar-les o configurar les teves prefer?ncies.</p>
+      <p class="mc-links"><a href="/ca/cookies.html">Pol?tica de Cookies</a><span class="mc-sep">?</span><a href="/ca/privacitat.html">Pol?tica de Privacitat</a></p>
     </div>
+    <div class="mc-panel" id="mc-panel">
+      <label class="mc-check"><input type="checkbox" checked disabled> Cookies necess?ries (sempre actives)</label>
+      <label class="mc-check"><input type="checkbox" id="mc-analytics"> Cookies anal?tiques</label>
+      <label class="mc-check"><input type="checkbox" id="mc-ads"> Cookies publicit?ries</label>
+      <button type="button" class="mc-save" id="mc-save">Desar prefer?ncies</button>
+    </div>
+    <div class="mc-actions">
+      <button type="button" class="mc-btn" id="mc-reject">Rebutjar</button>
+      <button type="button" class="mc-btn" id="mc-config">Configurar</button>
+      <button type="button" class="mc-btn" id="mc-accept">Acceptar</button>
+    </div>
+  </div>
+</div>
     <div class="mc-panel" id="mc-panel">
       <label class="mc-check"><input type="checkbox" checked disabled> Cookies necessàries (sempre actives)</label>
       <label class="mc-check"><input type="checkbox" id="mc-analytics"> Cookies analítiques</label>
