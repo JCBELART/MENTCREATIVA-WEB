@@ -560,6 +560,20 @@ function get(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
 function set(v){try{localStorage.setItem(KEY,v);}catch(e){}}
 function showBanner(){document.body.classList.add('ment-cookie-visible');}
 function hideBanner(){document.body.classList.remove('ment-cookie-visible');}
+function trackContact(){
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if(!a || typeof window.gtag !== 'function') return;
+    var href = (a.getAttribute('href') || '').toLowerCase();
+    var method = '';
+    if(href.indexOf('wa.me') !== -1 || href.indexOf('whatsapp') !== -1 || href.indexOf('api.whatsapp.com') !== -1) method = 'whatsapp';
+    else if(href.indexOf('tel:') === 0) method = 'phone';
+    else if(href.indexOf('mailto:') === 0) method = 'email';
+    if(!method) return;
+    window.gtag('event', 'contact', {method: method, link_url: a.href || href, page_path: location.pathname});
+  }, true);
+}
+trackContact();
 var b=document.getElementById('ment-cookie-banner');
 var stored=get();
 if(stored){
