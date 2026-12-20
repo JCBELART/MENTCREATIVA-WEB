@@ -426,6 +426,8 @@ html,body{background:#fff!important}
 
 
 <script id="scroll-bar-width-calculation">
+(function(){
+    if(!document.body) return;
     const div = document.createElement('div')
     div.style.overflowY = 'scroll'
     div.style.width = '50px'
@@ -437,6 +439,7 @@ html,body{background:#fff!important}
     if(scrollbarWidth > 0){
         document.body.style.setProperty('--scrollbar-width', `${scrollbarWidth}px`)
     }
+})();
 </script>
 
 

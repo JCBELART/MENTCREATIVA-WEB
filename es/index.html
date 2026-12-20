@@ -738,6 +738,8 @@ document.getElementById('mc-save').addEventListener('click',function(){
 
 
 <script id="scroll-bar-width-calculation">
+(function(){
+    if(!document.body) return;
     const div = document.createElement('div')
     div.style.overflowY = 'scroll'
     div.style.width = '50px'
@@ -749,6 +751,7 @@ document.getElementById('mc-save').addEventListener('click',function(){
     if(scrollbarWidth > 0){
         document.body.style.setProperty('--scrollbar-width', `${scrollbarWidth}px`)
     }
+})();
 </script>
 
 
