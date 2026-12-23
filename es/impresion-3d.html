@@ -920,7 +920,9 @@ body.ment-cookie-visible #ment-call-cta{bottom:190px!important}
 </script>
 <style id="ment-mobile-layout">
 @media (max-width:760px){
-  html,body{width:100%!important;max-width:100%!important;height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;scrollbar-gutter:auto!important;background:#fff!important;}
+  html{width:100%!important;max-width:100%!important;height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;scrollbar-gutter:auto!important;background:#fff!important;}
+  body{width:100%!important;max-width:100%!important;height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:visible!important;scrollbar-width:none!important;background:#fff!important;}
+  body::-webkit-scrollbar{display:none!important;}
   #SITE_CONTAINER,#SITE_CONTAINER #main_MF,#SITE_CONTAINER #site-root,#SITE_CONTAINER #masterPage,#SITE_CONTAINER #PAGES_CONTAINER,#SITE_CONTAINER #SITE_PAGES,#SITE_CONTAINER #axdf2,#SITE_CONTAINER #Containeraxdf2{
     width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
     overflow:visible!important;margin:0 auto!important;float:none!important;zoom:1!important;transform:none!important;
@@ -990,6 +992,9 @@ body.ment-cookie-visible #ment-call-cta{bottom:190px!important}
   #SITE_CONTAINER #SITE_FOOTER div:not([id^="bgLayers_"]):not([id^="bgMedia_"]):not(.bgImage){display:flex!important;flex-direction:column!important;align-items:center!important;width:100%!important;height:auto!important;position:static!important;margin:0 auto!important;}
   #SITE_CONTAINER #SITE_FOOTER a,#SITE_CONTAINER #PAGES_CONTAINER a[href^="mailto:"]{min-height:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:0 8px!important;}
   #SITE_CONTAINER #PAGES_CONTAINER .wixui-rich-text__text a,#SITE_CONTAINER #PAGES_CONTAINER a.mentui-rich-text__text{min-height:44px!important;display:inline-flex!important;align-items:center!important;}
+  /* --- TABLAS LEGALES: sin desbordamiento --- */
+  #SITE_CONTAINER #PAGES_CONTAINER table{max-width:100%!important;width:100%!important;table-layout:fixed!important;}
+  #SITE_CONTAINER #PAGES_CONTAINER table td,#SITE_CONTAINER #PAGES_CONTAINER table th{overflow-wrap:anywhere!important;word-break:break-word!important;padding:6px 4px!important;}
   /* --- COOKIES Y BOTONES FLOTANTES SEPARADOS --- */
   #ment-cookie-banner{left:0!important;right:0!important;text-align:center!important;}
   #ment-cookie-banner .mc-inner{padding:8px 10px!important;gap:4px!important;align-items:center!important;text-align:center!important;}
