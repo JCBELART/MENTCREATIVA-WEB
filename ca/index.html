@@ -979,6 +979,10 @@ document.getElementById('mc-save').addEventListener('click',function(){
     function finish() {
       if (done) return;
       done = true;
+      if (window.matchMedia && window.matchMedia('(max-width:760px)').matches) {
+        document.body.classList.add('ment-form-sent');
+        setTimeout(function () { document.body.classList.remove('ment-form-sent'); }, 8000);
+      }
       f.reset();
       Array.prototype.forEach.call(f.querySelectorAll('input:not([type=hidden]), textarea'), function (el) {
         el.value = '';
@@ -1193,6 +1197,13 @@ html::-webkit-scrollbar,  body::-webkit-scrollbar{display:none!important;}
   #ment-whatsapp-cta{right:12px!important;bottom:var(--mc-float-base,12px)!important;}
   #mentBackToTop{right:12px!important;bottom:calc(var(--mc-float-base,12px) + 77px)!important;}
   #ment-call-cta{left:12px!important;bottom:var(--mc-float-base)!important;}
+  /* --- MOVIL: botones flotantes mas a la derecha y centrados el uno con el otro --- */
+  #ment-whatsapp-cta{right:6px!important;}
+  #mentBackToTop{right:10.5px!important;}
+  /* --- MOVIL: formulario: Enviar centrado y "Gracias por tu mensaje" solo tras enviar --- */
+  #comp-k9nwgnb1 button{margin:0!important;}
+  #comp-k9nwgnbn,#comp-k9o0zodz,#comp-k9o26hek{display:none!important;}
+  body.ment-form-sent #comp-k9nwgnbn{display:block!important;}
 }
 </style>
 <style id="ment-pc-ui">
