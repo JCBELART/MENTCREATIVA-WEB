@@ -1,27 +1,17 @@
 /* ==========================================================================
-   MENT CREATIVA — Adaptación móvil responsive REAL (sin CSS zoom)
-   Solo se aplica en pantallas <= 760px. Escritorio (>= 761px) intacto.
+   MENT CREATIVA — Adaptación móvil con la MISMA maquetación exacta de PC
+   Escala proporcionalmente el lienzo de 980px sin desordenar textos ni imágenes.
+   Escritorio (>= 761px) 100% intacto.
    ========================================================================== */
 
-/* Ocultar barra/menú móvil en escritorio */
 #ment-mobile-bar,
 #ment-mobile-drawer,
 #ment-mobile-backdrop {
-  display: none;
+  display: none !important;
 }
 
 @media (max-width: 760px) {
-  :root {
-    --ment-m-bg: #1a1a1a;
-    --ment-m-surface: #232323;
-    --ment-m-accent: #ec9712;
-    --ment-m-text: #ffffff;
-    --ment-m-muted: #d0d0d0;
-    --ment-m-header-h: 58px;
-    --mc-float-base: 14px;
-  }
-
-  /* 1. Reset raíz — eliminar zoom, scrollbars ocultos y desbordamiento */
+  /* 1. Sin desbordamiento horizontal ni barras raras */
   html {
     width: 100% !important;
     max-width: 100% !important;
@@ -29,687 +19,113 @@
     min-height: 100% !important;
     overflow-x: clip !important;
     overflow-y: auto !important;
-    scrollbar-width: auto !important;
     -webkit-text-size-adjust: 100% !important;
-    background: #1a1a1a !important;
-  }
-  html::-webkit-scrollbar,
-  body::-webkit-scrollbar {
-    display: initial !important;
+    background: #fff !important;
   }
   body {
     width: 100% !important;
     max-width: 100% !important;
     height: auto !important;
     min-height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
     overflow-x: clip !important;
     overflow-y: auto !important;
-    padding-top: var(--ment-m-header-h) !important;
-    margin: 0 !important;
-    background: #1a1a1a !important;
-    box-sizing: border-box !important;
-  }
-  body.ment-nav-open {
-    overflow: hidden !important;
+    background: #fff !important;
   }
 
-  /* 2. Barra de navegación móvil fija + menú hamburguesa */
-  #ment-mobile-bar {
-    display: flex !important;
-    align-items: center;
-    justify-content: space-between;
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: var(--ment-m-header-h);
-    padding: 0 12px 0 16px;
-    padding-top: env(safe-area-inset-top, 0px);
-    background: rgba(20, 20, 20, 0.97);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-bottom: 2px solid var(--ment-m-accent);
-    z-index: 2147483050;
-    box-sizing: border-box;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
-  }
-  #ment-mobile-brand {
-    color: #ffffff;
-    text-decoration: none;
-    font: 700 17px/1 Arial, Helvetica, sans-serif;
-    letter-spacing: 1.5px;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 44px;
-    white-space: nowrap;
-  }
-  #ment-mobile-brand span {
-    color: var(--ment-m-accent);
-  }
-  #ment-mobile-toggle {
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    margin: 0;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.06);
-    color: #ffffff;
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-  }
-  #ment-mobile-toggle .ment-burger-line {
-    width: 22px;
-    height: 2px;
-    background: #ffffff;
-    border-radius: 2px;
-    transition: transform 0.22s ease, opacity 0.22s ease;
-    display: block;
-  }
-  #ment-mobile-toggle[aria-expanded="true"] .ment-burger-line:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
-  }
-  #ment-mobile-toggle[aria-expanded="true"] .ment-burger-line:nth-child(2) {
-    opacity: 0;
-  }
-  #ment-mobile-toggle[aria-expanded="true"] .ment-burger-line:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
-  }
-
-  #ment-mobile-backdrop {
-    display: block;
-    position: fixed;
-    inset: 0;
-    top: var(--ment-m-header-h);
-    background: rgba(0, 0, 0, 0.6);
-    z-index: 2147483040;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 0.22s ease, visibility 0.22s ease;
-  }
-  #ment-mobile-backdrop.open {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-  }
-
-  #ment-mobile-drawer {
-    display: flex;
-    flex-direction: column;
-    position: fixed;
-    top: var(--ment-m-header-h);
-    right: 0;
-    left: 0;
-    max-height: calc(100dvh - var(--ment-m-header-h));
-    overflow-y: auto;
-    background: #141414;
-    border-bottom: 2px solid var(--ment-m-accent);
-    z-index: 2147483045;
-    padding: 12px 16px 20px;
-    box-sizing: border-box;
-    transform: translateY(-16px);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: transform 0.22s ease, opacity 0.22s ease, visibility 0.22s ease;
-  }
-  #ment-mobile-drawer.open {
-    transform: translateY(0);
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-  }
-  #ment-mobile-langs {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 4px 0 12px;
-    margin-bottom: 8px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-    flex-wrap: wrap;
-  }
-  #ment-mobile-langs a {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 44px;
-    padding: 6px 12px;
-    border-radius: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    color: #ffffff;
-    text-decoration: none;
-    font: 700 13px/1 Arial, Helvetica, sans-serif;
-    background: rgba(255, 255, 255, 0.04);
-  }
-  #ment-mobile-langs a[aria-current="true"] {
-    border-color: var(--ment-m-accent);
-    color: var(--ment-m-accent);
-    background: rgba(236, 151, 18, 0.12);
-  }
-  #ment-mobile-langs img {
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    object-fit: cover;
-    display: block;
-  }
-  #ment-mobile-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    width: 100%;
-  }
-  #ment-mobile-nav a {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 48px;
-    padding: 10px 14px;
-    border-radius: 6px;
-    color: #ffffff;
-    text-decoration: none;
-    font: 600 16px/1.2 Arial, Helvetica, sans-serif;
-    letter-spacing: 0.6px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  }
-  #ment-mobile-nav a:last-child {
-    border-bottom: none;
-  }
-  #ment-mobile-nav a.is-active,
-  #ment-mobile-nav a:active {
-    background: rgba(236, 151, 18, 0.15);
-    color: var(--ment-m-accent);
-  }
-  #ment-mobile-drawer-actions {
-    display: flex;
-    gap: 10px;
-    margin-top: 14px;
-    padding-top: 12px;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
-  }
-  #ment-mobile-drawer-actions a,
-  #ment-mobile-drawer-actions button {
-    flex: 1 1 0;
-    min-height: 46px;
-    border-radius: 6px;
-    border: 1px solid var(--ment-m-accent);
-    background: var(--ment-m-accent);
-    color: #111111;
-    font: 700 14px/1 Arial, Helvetica, sans-serif;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    padding: 8px 10px;
-  }
-  #ment-mobile-drawer-actions .ment-m-outline {
-    background: transparent;
-    color: #ffffff;
-    border-color: rgba(255, 255, 255, 0.35);
-  }
-
-  /* Ocultar el header horizontal comprimido de Wix en móvil */
-  #SITE_HEADER_WRAPPER,
-  #SITE_HEADER {
-    display: none !important;
-  }
-
-  /* 3. Anular completamente el zoom y el lienzo fijo de 980px */
+  /* 2. Mantener la MISMA maquetación de PC (lienzo 980px escalado en bloque) */
   #SITE_CONTAINER,
   #SITE_CONTAINER #main_MF,
-  #SITE_CONTAINER #site-root,
-  #SITE_CONTAINER #masterPage,
-  #SITE_CONTAINER #PAGES_CONTAINER,
-  #SITE_CONTAINER #SITE_PAGES,
-  #SITE_CONTAINER #SITE_PAGES > div,
-  #SITE_CONTAINER [id^="Container"],
-  #SITE_CONTAINER #SITE_FOOTER_WRAPPER,
-  #SITE_CONTAINER #SITE_FOOTER {
+  #SITE_CONTAINER #site-root {
     width: 100% !important;
     min-width: 0 !important;
     max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: clip !important;
     height: auto !important;
     min-height: 0 !important;
     max-height: none !important;
-    zoom: 1 !important;
     transform: none !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    left: auto !important;
-    right: auto !important;
-    float: none !important;
-    position: relative !important;
-    overflow: visible !important;
-    box-sizing: border-box !important;
   }
-  #SITE_CONTAINER #site-root {
-    display: block !important;
-    overflow-x: clip !important;
-  }
+
   #SITE_CONTAINER #masterPage {
-    display: block !important;
+    width: 980px !important;
+    min-width: 980px !important;
+    max-width: 980px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    transform-origin: top left !important;
+    overflow: visible !important;
+    /* Deshacer el text-align:center global del antiguo #ment-mobile-layout */
     text-align: initial !important;
   }
+
+  /* Restaurar alineación original de PC dentro de masterPage */
   #SITE_CONTAINER #masterPage * {
-    box-sizing: border-box !important;
-    max-width: 100% !important;
+    text-align: inherit;
   }
 
-  /* Ocultar decoraciones / capas de vídeo parallax que no aportan en móvil */
-  #comp-iohip3pr,
-  #comp-kpav66d5,
-  #masterPage [class*="fhXsGv"],
-  #PAGES_CONTAINER .mentui-horizontal-line,
-  #SCROLL_TO_TOP,
-  #SCROLL_TO_BOTTOM {
-    display: none !important;
-  }
-
-  /* 4. Reflow vertical real: Grid de Wix -> Flexbox columna */
-  #SITE_CONTAINER #PAGES_CONTAINER [data-mesh-id$="inlineContent-gridContainer"],
-  #SITE_CONTAINER #PAGES_CONTAINER [data-testid="mesh-container-content"],
-  #SITE_CONTAINER #PAGES_CONTAINER [data-testid="columns"],
-  #SITE_CONTAINER #SITE_FOOTER [data-mesh-id$="inlineContent-gridContainer"],
-  #SITE_CONTAINER #SITE_FOOTER [data-testid="mesh-container-content"],
-  #SITE_CONTAINER #SITE_FOOTER [data-testid="columns"] {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
-    justify-content: flex-start !important;
-    gap: 14px !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    height: auto !important;
-    min-height: 0 !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    position: relative !important;
-    z-index: 1 !important;
-  }
-
-  #SITE_CONTAINER #PAGES_CONTAINER [data-mesh-id$="inlineContent-gridContainer"] > *,
-  #SITE_CONTAINER #PAGES_CONTAINER [data-testid="mesh-container-content"] > *,
-  #SITE_CONTAINER #PAGES_CONTAINER [data-testid="columns"] > *,
-  #SITE_CONTAINER #SITE_FOOTER [data-mesh-id$="inlineContent-gridContainer"] > *,
-  #SITE_CONTAINER #SITE_FOOTER [data-testid="mesh-container-content"] > *,
-  #SITE_CONTAINER #SITE_FOOTER [data-testid="columns"] > * {
-    grid-area: auto !important;
-    justify-self: stretch !important;
-    align-self: stretch !important;
-    position: relative !important;
-    top: auto !important;
-    bottom: auto !important;
-    left: auto !important;
-    right: auto !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    height: auto !important;
-    min-height: 0 !important;
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    transform: none !important;
-  }
-
-  /* Capas de fondo se quedan detrás del contenido */
-  #SITE_CONTAINER .QG9w8P,
-  #SITE_CONTAINER [data-hook="bgLayers"] {
-    position: absolute !important;
-    inset: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    z-index: 0 !important;
-    pointer-events: none !important;
-    overflow: hidden !important;
-  }
-  #SITE_CONTAINER [data-testid="inline-content"] {
-    position: relative !important;
-    z-index: 1 !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    height: auto !important;
-    padding: 0 !important;
-    margin: 0 !important;
-  }
-
-  /* Secciones y columnas con respiro lateral real */
-  #SITE_CONTAINER #PAGES_CONTAINER .mentui-section {
-    position: relative !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    height: auto !important;
-    padding: 16px 14px !important;
-    overflow: hidden !important;
-  }
-  #SITE_CONTAINER #PAGES_CONTAINER .mentui-column-strip {
-    position: relative !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    height: auto !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    overflow: hidden !important;
-  }
-  #SITE_CONTAINER #PAGES_CONTAINER .mentui-column-strip__column {
-    position: relative !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    flex: 1 1 auto !important;
-    height: auto !important;
-    padding: 20px 16px !important;
-    margin: 0 !important;
-    overflow: hidden !important;
-  }
-
-  /* Deshacer los overrides fijos antiguos de #ment-mobile-layout */
-  #comp-ioe51y89,
-  #comp-iocxcxzi {
-    left: auto !important;
-    top: auto !important;
-    width: 100% !important;
-    height: auto !important;
-  }
-
-  /* 5. Tipografía legible y contraste en móvil */
-  #SITE_CONTAINER #PAGES_CONTAINER .mentui-rich-text {
-    width: 100% !important;
-    height: auto !important;
-    min-height: 0 !important;
-    padding: 4px 2px !important;
-    overflow-wrap: break-word !important;
-    word-break: normal !important;
-  }
-  #SITE_CONTAINER #PAGES_CONTAINER .mentui-rich-text p,
-  #SITE_CONTAINER #PAGES_CONTAINER .mentui-rich-text li,
-  #SITE_CONTAINER #PAGES_CONTAINER .mentui-rich-text span {
-    font-size: max(15px, inherit) !important;
-    line-height: 1.5 !important;
-  }
-  #SITE_CONTAINER #PAGES_CONTAINER .mentui-rich-text h1 {
-    font-size: clamp(24px, 7vw, 32px) !important;
-    line-height: 1.2 !important;
-    margin: 8px 0 !important;
-  }
-  #SITE_CONTAINER #PAGES_CONTAINER .mentui-rich-text h2 {
-    font-size: clamp(20px, 5.5vw, 26px) !important;
-    line-height: 1.25 !important;
-    margin: 6px 0 !important;
-  }
-  #SITE_CONTAINER #PAGES_CONTAINER .mentui-rich-text h3 {
-    font-size: clamp(17px, 4.8vw, 21px) !important;
-    line-height: 1.3 !important;
-    margin: 6px 0 !important;
-  }
-  /* Mejorar legibilidad sobre fondos fotográficos */
-  #SITE_CONTAINER #PAGES_CONTAINER h1,
-  #SITE_CONTAINER #PAGES_CONTAINER h2,
-  #SITE_CONTAINER #PAGES_CONTAINER h3 {
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
-  }
-  /* En páginas con fondo claro (legal, faq, servicios) quitar sombra si texto oscuro */
-  #SITE_CONTAINER #PAGES_CONTAINER .color_12,
-  #SITE_CONTAINER #PAGES_CONTAINER .color_15,
-  #SITE_CONTAINER #PAGES_CONTAINER .font_8 {
-    text-shadow: none !important;
-  }
-
-  /* 6. Imágenes, iconos sociales y media responsivos */
-  #SITE_CONTAINER #PAGES_CONTAINER .mentui-image,
-  #SITE_CONTAINER #PAGES_CONTAINER .mentui-image a,
-  #SITE_CONTAINER #PAGES_CONTAINER .mentui-image wow-image,
-  #SITE_CONTAINER #PAGES_CONTAINER .mentui-image picture {
-    position: relative !important;
+  /* Asegurar que el header de PC se ve completo */
+  #SITE_HEADER_WRAPPER,
+  #SITE_HEADER {
     display: block !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    height: auto !important;
-    margin: 0 auto !important;
-  }
-  #SITE_CONTAINER #PAGES_CONTAINER .mentui-image img,
-  #SITE_CONTAINER #PAGES_CONTAINER wow-image img {
-    position: relative !important;
-    display: block !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    height: auto !important;
-    object-fit: cover !important;
-    border-radius: 4px;
-  }
-  #SITE_CONTAINER video,
-  #SITE_CONTAINER iframe {
-    max-width: 100% !important;
-    width: 100% !important;
-    height: auto !important;
-  }
-  /* Iconos pequeños no se estiran a 100% */
-  #SITE_CONTAINER .mentui-image img[width="61"],
-  #SITE_CONTAINER .mentui-image img[width="64"],
-  #SITE_CONTAINER #comp-kes6vqh2 img {
-    width: auto !important;
-    max-width: 64px !important;
-    margin: 0 auto !important;
-  }
-  #SITE_CONTAINER .mentui-vector-image {
-    max-width: 64px !important;
-    margin: 4px auto !important;
+    visibility: visible !important;
+    width: 980px !important;
+    min-width: 980px !important;
   }
 
-  /* 7. Botones táctiles cómodos (>= 46px) */
-  #SITE_CONTAINER #PAGES_CONTAINER .mentui-button {
-    width: auto !important;
-    min-height: 46px !important;
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    margin: 8px auto !important;
-  }
-  #SITE_CONTAINER #PAGES_CONTAINER .mentui-button a,
-  #SITE_CONTAINER #PAGES_CONTAINER .mentui-button button,
-  #SITE_CONTAINER #PAGES_CONTAINER button.twJknM {
-    min-height: 46px !important;
-    min-width: 160px !important;
-    width: auto !important;
-    max-width: 100% !important;
-    height: auto !important;
-    padding: 12px 22px !important;
-    margin: 0 !important;
-    font-size: 15px !important;
-    line-height: 1.2 !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    white-space: normal !important;
-    text-align: center !important;
-    border-radius: 4px !important;
-  }
-  /* Deshacer los márgenes negativos de #ment-targets en móvil */
-  #comp-k9nwk74u a.IT88M3,
-  a.mentui-rich-text__text[href^="mailto:"] {
-    padding-top: 8px !important;
-    padding-bottom: 8px !important;
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
+  /* Deshacer los overrides de imagen/botón que movían cosas en el antiguo #ment-mobile-layout */
+  #SITE_CONTAINER #PAGES_CONTAINER,
+  #SITE_CONTAINER #SITE_PAGES,
+  #SITE_CONTAINER #SITE_FOOTER_WRAPPER,
+  #SITE_CONTAINER #SITE_FOOTER {
+    width: 980px !important;
+    min-width: 980px !important;
+    max-width: 980px !important;
+    overflow: visible !important;
   }
 
-  /* 8. Formulario de contacto limpio, sin solapamientos */
-  #SITE_CONTAINER #PAGES_CONTAINER form,
-  #SITE_CONTAINER #PAGES_CONTAINER .mentui-form {
-    width: 100% !important;
-    height: auto !important;
-    padding: 16px 14px !important;
-    margin: 8px 0 !important;
-    box-sizing: border-box !important;
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 12px !important;
-  }
-  #SITE_CONTAINER #PAGES_CONTAINER .mentui-text-input,
-  #SITE_CONTAINER #PAGES_CONTAINER .mentui-text-box {
-    width: 100% !important;
-    height: auto !important;
-    min-height: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-  #SITE_CONTAINER #PAGES_CONTAINER .nuFEsg {
-    height: auto !important;
-    padding: 0 !important;
-    margin: 0 !important;
-  }
-  #SITE_CONTAINER #PAGES_CONTAINER input[type="text"],
-  #SITE_CONTAINER #PAGES_CONTAINER input[type="email"],
-  #SITE_CONTAINER #PAGES_CONTAINER input[type="tel"],
-  #SITE_CONTAINER #PAGES_CONTAINER input[type="search"],
-  #SITE_CONTAINER #PAGES_CONTAINER textarea,
-  #SITE_CONTAINER #PAGES_CONTAINER select {
-    width: 100% !important;
-    min-height: 46px !important;
-    height: auto !important;
-    padding: 12px 14px !important;
-    margin: 0 !important;
-    font-size: 16px !important; /* evita auto-zoom en iOS */
-    line-height: 1.4 !important;
-    border-radius: 4px !important;
-    box-sizing: border-box !important;
-  }
-  #SITE_CONTAINER #PAGES_CONTAINER textarea {
-    min-height: 120px !important;
-  }
-  /* Ocultar el mensaje "¡Gracias por tu mensaje!" antes de enviar */
+  /* Mantener oculto "¡Gracias por tu mensaje!" hasta que se envíe el formulario */
   #comp-k9nwgnbn,
   #comp-k9o0zodz,
   #comp-k9o26hek {
-    display: none !important;
     visibility: hidden !important;
   }
   body.ment-form-sent #comp-k9nwgnbn {
-    display: block !important;
     visibility: visible !important;
   }
 
-  /* 9. Portfolio: rejilla 2 columnas (1 en muy estrechos) */
-  #ment-portfolio-gallery {
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-    padding: 8px !important;
-    column-count: 2 !important;
-    column-gap: 8px !important;
+  /* Evitar que el banner de cookies se encoja con el lienzo; siempre 100% pantalla */
+  #ment-cookie-banner {
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    max-width: 100vw !important;
     box-sizing: border-box !important;
+    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
   }
-  #ment-portfolio-gallery .ment-cell {
-    margin: 0 0 8px !important;
-    border-radius: 4px;
+  #ment-cookie-banner .mc-inner {
+    padding: 10px 12px !important;
+    gap: 6px !important;
   }
-  #ment-lightbox {
-    padding: 16px !important;
+  #ment-cookie-banner .mc-desc {
+    font-size: 13px !important;
+    line-height: 1.35 !important;
   }
-  #ment-lightbox .ment-close {
-    top: 10px !important;
-    right: 14px !important;
-    width: 44px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  /* 10. Tablas legales sin desbordar */
-  #SITE_CONTAINER #PAGES_CONTAINER table {
-    width: 100% !important;
-    max-width: 100% !important;
-    table-layout: fixed !important;
-    font-size: 14px !important;
-  }
-  #SITE_CONTAINER #PAGES_CONTAINER table td,
-  #SITE_CONTAINER #PAGES_CONTAINER table th {
-    overflow-wrap: anywhere !important;
-    word-break: break-word !important;
-    padding: 8px 6px !important;
-  }
-
-  /* 11. Footer limpio — deshacer translates negativos y dejar aire abajo */
-  #SITE_CONTAINER #SITE_FOOTER {
-    background: #141414 !important;
-    color: #f0f0f0 !important;
-    padding: 28px 16px calc(100px + env(safe-area-inset-bottom, 0px)) !important;
-    text-align: center !important;
-  }
-  #SITE_CONTAINER #SITE_FOOTER a {
-    color: #ffd27f !important;
-  }
-  #SITE_CONTAINER #SITE_FOOTER a[href*="nftcalendar.io"] {
-    color: #7ab8ff !important;
-    text-decoration: underline !important;
-    font-size: 14px !important;
-    min-height: 44px !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-  }
-  #comp-kes6vqh2,
-  #comp-ketn7rql,
-  #ment-legal-avis,
-  #ment-legal-cookies,
-  #ment-legal-desistimiento,
-  #ment-legal-preguntas {
-    position: relative !important;
-    top: auto !important;
-    left: auto !important;
-    right: auto !important;
-    bottom: auto !important;
-    transform: none !important;
-    width: 100% !important;
-    height: auto !important;
-    margin: 6px auto !important;
-  }
-  #comp-kes6vqh2 .tN_ggS {
-    display: flex !important;
-    flex-direction: row !important;
-    justify-content: center !important;
-    align-items: center !important;
-    gap: 18px !important;
-    list-style: none !important;
-    padding: 0 !important;
-    margin: 8px auto !important;
-  }
-  #comp-kes6vqh2 li,
-  #comp-kes6vqh2 a,
-  #comp-kes6vqh2 img {
-    width: 40px !important;
-    height: 40px !important;
-    min-width: 40px !important;
+  #ment-cookie-banner .mc-btn {
     min-height: 40px !important;
-  }
-  #ment-legal-avis a,
-  #ment-legal-cookies a,
-  #ment-legal-desistimiento a,
-  #ment-legal-preguntas a {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    min-height: 44px !important;
-    padding: 10px 14px !important;
-    font-size: 14px !important;
-    width: 100% !important;
-    border-radius: 6px !important;
+    font-size: 12px !important;
+    padding: 6px 10px !important;
   }
 
-  /* 12. Botones flotantes ordenados (sin pisar el footer ni el menú) */
+  /* Botones flotantes limpios abajo a la derecha sin tapar el contenido */
+  :root {
+    --mc-float-base: 12px;
+  }
   body.ment-cookie-visible {
-    --mc-float-base: calc(var(--mc-h, 165px) + 14px) !important;
+    --mc-float-base: calc(var(--mc-h, 150px) + 12px) !important;
   }
   #ment-call-cta {
     display: none !important;
@@ -717,10 +133,10 @@
   #ment-whatsapp-cta {
     position: fixed !important;
     left: auto !important;
-    right: 14px !important;
-    bottom: calc(var(--mc-float-base, 14px) + env(safe-area-inset-bottom, 0px)) !important;
-    width: 52px !important;
-    height: 52px !important;
+    right: 12px !important;
+    bottom: calc(var(--mc-float-base, 12px) + env(safe-area-inset-bottom, 0px)) !important;
+    width: 48px !important;
+    height: 48px !important;
     padding: 0 !important;
     border-radius: 50% !important;
     transform: none !important;
@@ -736,59 +152,11 @@
   #mentBackToTop {
     position: fixed !important;
     left: auto !important;
-    right: 18px !important;
-    bottom: calc(var(--mc-float-base, 14px) + env(safe-area-inset-bottom, 0px) + 64px) !important;
-    width: 44px !important;
-    height: 44px !important;
+    right: 15px !important;
+    bottom: calc(var(--mc-float-base, 12px) + env(safe-area-inset-bottom, 0px) + 58px) !important;
+    width: 42px !important;
+    height: 42px !important;
     margin: 0 !important;
     z-index: 2147482999 !important;
-  }
-  #ment-chat-open {
-    position: fixed !important;
-    left: 14px !important;
-    right: auto !important;
-    bottom: calc(var(--mc-float-base, 14px) + env(safe-area-inset-bottom, 0px)) !important;
-    z-index: 2147482999 !important;
-  }
-
-  /* 13. Banner de cookies responsive */
-  #ment-cookie-banner {
-    left: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
-  }
-  #ment-cookie-banner .mc-inner {
-    padding: 12px 14px !important;
-    gap: 8px !important;
-  }
-  #ment-cookie-banner .mc-title {
-    display: block !important;
-    font-size: 13px !important;
-  }
-  #ment-cookie-banner .mc-desc {
-    font-size: 13px !important;
-    line-height: 1.4 !important;
-  }
-  #ment-cookie-banner .mc-actions {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    gap: 8px !important;
-  }
-  #ment-cookie-banner .mc-btn {
-    min-height: 44px !important;
-    font-size: 13px !important;
-    flex: 1 1 auto !important;
-    padding: 8px 12px !important;
-  }
-}
-
-@media (max-width: 380px) {
-  #ment-portfolio-gallery {
-    column-count: 1 !important;
-  }
-  #ment-mobile-brand {
-    font-size: 15px;
-    letter-spacing: 1px;
   }
 }

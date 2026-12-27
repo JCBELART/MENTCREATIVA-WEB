@@ -1,169 +1,52 @@
-/* MENT CREATIVA — Navegación móvil (header fijo + menú hamburguesa accesible) */
+/* MENT CREATIVA — Escalado proporcional exacto de la maquetación PC en móvil + FormSubmit AJAX */
 (function () {
   'use strict';
 
-  var LANG_LABELS = {
-    es: { open: 'Abrir menú', close: 'Cerrar menú', call: 'Llamar', contact: 'Contacto', nav: 'Menú principal' },
-    ca: { open: 'Obrir menú', close: 'Tancar menú', call: 'Trucar', contact: 'Contacte', nav: 'Menú principal' },
-    en: { open: 'Open menu', close: 'Close menu', call: 'Call', contact: 'Contact', nav: 'Main menu' },
-    fr: { open: 'Ouvrir le menu', close: 'Fermer le menu', call: 'Appeler', contact: 'Contact', nav: 'Menu principal' }
-  };
-
   function getLang() {
     var htmlLang = (document.documentElement.lang || '').toLowerCase().slice(0, 2);
-    if (LANG_LABELS[htmlLang]) return htmlLang;
+    if (htmlLang === 'es' || htmlLang === 'ca' || htmlLang === 'en' || htmlLang === 'fr') return htmlLang;
     var m = location.pathname.match(/\/(es|ca|en|fr)\//i);
     return m ? m[1].toLowerCase() : 'es';
   }
 
-  function buildMobileNav() {
-    if (document.getElementById('ment-mobile-bar')) return;
-
-    var lang = getLang();
-    var t = LANG_LABELS[lang];
-    var base = '/' + lang + '/';
-
-    // Leer enlaces reales del menú Wix de la página actual
-    var items = [];
-    var menuLinks = document.querySelectorAll('#comp-lilkc39yitemsContainer a, #comp-lilkc39y a');
-    var seen = {};
-    menuLinks.forEach(function (a) {
-      var href = a.getAttribute('href');
-      var label = (a.textContent || '').replace(/\s+/g, ' ').trim();
-      if (!href || !label || seen[label + '|' + href]) return;
-      seen[label + '|' + href] = true;
-      items.push({ href: href, label: label });
-    });
-
-    // Respaldo por si algún template no tiene los mismos IDs
-    if (!items.length) {
-      items = [
-        { href: base + 'index.html', label: lang === 'en' ? 'HOME' : lang === 'fr' ? 'ACCUEIL' : lang === 'ca' ? 'INICI' : 'INICIO' },
-        { href: base + 'hola.html', label: 'HOLA' },
-        { href: base + 'staff.html', label: 'STAFF' },
-        { href: base + 'servicios.html', label: lang === 'en' ? 'SERVICES' : lang === 'fr' ? 'SERVICES' : lang === 'ca' ? 'SERVEIS' : 'SERVICIOS' },
-        { href: base + 'wines.html', label: 'WINES' },
-        { href: base + 'realidad-aumentada.html', label: 'AR' },
-        { href: base + 'impresion-3d.html', label: 'PRINT 3D' },
-        { href: base + 'portfolio.html', label: 'PORTFOLIO' },
-        { href: base + 'index.html#contacto', label: t.contact.toUpperCase() }
-      ];
-    }
-
-    // Crear barra superior fija
-    var bar = document.createElement('div');
-    bar.id = 'ment-mobile-bar';
-    bar.innerHTML =
-      '<a id="ment-mobile-brand" href="' + base + 'index.html">MENT <span>CREATIVA</span></a>' +
-      '<button id="ment-mobile-toggle" type="button" aria-label="' + t.open + '" aria-expanded="false" aria-controls="ment-mobile-drawer">' +
-      '<span class="ment-burger-line"></span>' +
-      '<span class="ment-burger-line"></span>' +
-      '<span class="ment-burger-line"></span>' +
-      '</button>';
-
-    // Fondo oscuro tras el menú abierto
-    var backdrop = document.createElement('div');
-    backdrop.id = 'ment-mobile-backdrop';
-
-    // Panel desplegable
-    var drawer = document.createElement('div');
-    drawer.id = 'ment-mobile-drawer';
-    drawer.setAttribute('role', 'dialog');
-    drawer.setAttribute('aria-modal', 'true');
-    drawer.setAttribute('aria-label', t.nav);
-
-    // Selector de idioma con banderas
-    var file = location.pathname.split('/').pop() || 'index.html';
-    var langsHtml = [
-      { code: 'es', label: 'ES', flag: '/assets/flags/ESP.png' },
-      { code: 'ca', label: 'CA', flag: '/assets/flags/CAT.png' },
-      { code: 'en', label: 'EN', flag: '/assets/flags/USA.png' },
-      { code: 'fr', label: 'FR', flag: '/assets/flags/FRA.png' }
-    ].map(function (l) {
-      var cur = l.code === lang ? ' aria-current="true"' : '';
-      return '<a href="/' + l.code + '/' + file + location.hash + '"' + cur + '>' +
-        '<img src="' + l.flag + '" alt="" width="20" height="20">' + l.label + '</a>';
-    }).join('');
-
-    // Enlaces del menú
-    var currentFile = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-    var navHtml = items.map(function (it) {
-      var hrefLow = it.href.toLowerCase();
-      var isActive = hrefLow.indexOf('#') === -1 && hrefLow.endsWith('/' + currentFile);
-      if (hrefLow === currentFile || (currentFile === '' && hrefLow.endsWith('index.html'))) isActive = true;
-      return '<a href="' + it.href + '"' + (isActive ? ' class="is-active" aria-current="page"' : '') + '>' +
-        '<span>' + it.label + '</span><span aria-hidden="true">&#8250;</span></a>';
-    }).join('');
-
-    drawer.innerHTML =
-      '<div id="ment-mobile-langs">' + langsHtml + '</div>' +
-      '<nav id="ment-mobile-nav" aria-label="' + t.nav + '">' + navHtml + '</nav>' +
-      '<div id="ment-mobile-drawer-actions">' +
-        '<a href="tel:+34640543626">' + t.call + '</a>' +
-        '<a class="ment-m-outline" href="' + base + 'index.html#contacto">' + t.contact + '</a>' +
-      '</div>';
-
-    document.body.appendChild(backdrop);
-    document.body.appendChild(drawer);
-    document.body.appendChild(bar);
-
-    var toggle = document.getElementById('ment-mobile-toggle');
-
-    function setOpen(open) {
-      drawer.classList.toggle('open', open);
-      backdrop.classList.toggle('open', open);
-      document.body.classList.toggle('ment-nav-open', open);
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      toggle.setAttribute('aria-label', open ? t.close : t.open);
-    }
-
-    toggle.addEventListener('click', function () {
-      setOpen(!drawer.classList.contains('open'));
-    });
-    backdrop.addEventListener('click', function () {
-      setOpen(false);
-    });
-    drawer.addEventListener('click', function (e) {
-      var a = e.target && e.target.closest ? e.target.closest('a') : null;
-      if (a) setOpen(false);
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && drawer.classList.contains('open')) setOpen(false);
-    });
-    window.addEventListener('resize', function () {
-      if (window.innerWidth > 760 && drawer.classList.contains('open')) setOpen(false);
-    });
-  }
-
-  // Asegurar que #ment-scale-force no vuelva a aplicar zoom en móvil
-  function clearWixZoomOnMobile() {
-    if (window.innerWidth > 760) return;
+  // Escala el lienzo exacto de 980px al ancho real del móvil sin desordenar elementos
+  function fitDesktopLayout() {
     var mp = document.getElementById('masterPage');
-    if (mp) {
-      mp.style.zoom = '';
-      mp.style.width = '';
-      mp.style.transform = '';
-      mp.style.transformOrigin = '';
-      if (mp.parentElement) {
-        mp.parentElement.style.height = '';
-        mp.parentElement.style.minHeight = '';
-        mp.parentElement.style.maxHeight = '';
-        mp.parentElement.style.overflow = '';
+    if (!mp) return;
+    var w = window.innerWidth || document.documentElement.clientWidth || 980;
+    var root = mp.parentElement;
+
+    if (w > 760) {
+      if (w >= 1024) {
+        mp.style.zoom = '';
+        mp.style.width = '';
+        mp.style.transform = '';
+        mp.style.transformOrigin = '';
+        if (root) {
+          root.style.height = '';
+          root.style.minHeight = '';
+          root.style.maxHeight = '';
+          root.style.overflow = '';
+        }
       }
+      return;
+    }
+
+    var scale = Math.min(1, w / 980);
+    mp.style.width = '980px';
+    mp.style.zoom = String(scale);
+    mp.style.transform = 'none';
+    mp.style.transformOrigin = 'top left';
+
+    // Ajustar el alto del contenedor para evitar hueco blanco debajo del footer
+    if (root) {
+      root.style.height = 'auto';
+      root.style.minHeight = '0';
+      root.style.maxHeight = 'none';
+      root.style.overflow = 'clip';
+      root.style.position = 'relative';
     }
   }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () {
-      clearWixZoomOnMobile();
-      buildMobileNav();
-    });
-  } else {
-    clearWixZoomOnMobile();
-    buildMobileNav();
-  }
-  window.addEventListener('load', clearWixZoomOnMobile);
-  window.addEventListener('resize', clearWixZoomOnMobile);
 
   // Envío real del formulario de contacto mediante FormSubmit (escritorio y móvil)
   function initContactForms() {
@@ -202,7 +85,9 @@
           headers: { Accept: 'application/json' },
           body: data
         })
-          .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j && j.success !== 'false', j: j }; }); })
+          .then(function (r) {
+            return r.json().then(function (j) { return { ok: r.ok && j && j.success !== 'false' }; });
+          })
           .then(function (res) {
             if (res.ok) {
               document.body.classList.add('ment-form-sent');
@@ -226,9 +111,16 @@
     });
   }
 
+  fitDesktopLayout();
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initContactForms);
+    document.addEventListener('DOMContentLoaded', function () {
+      fitDesktopLayout();
+      initContactForms();
+    });
   } else {
     initContactForms();
   }
+  window.addEventListener('load', fitDesktopLayout);
+  window.addEventListener('resize', fitDesktopLayout);
+  window.addEventListener('orientationchange', function () { setTimeout(fitDesktopLayout, 120); });
 })();
