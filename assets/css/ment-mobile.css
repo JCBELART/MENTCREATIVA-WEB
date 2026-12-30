@@ -216,7 +216,7 @@
   }
 }
 
-/* 5 etiquetas legales en la HOME: misma separación exacta que en ESPAÑOL en los 4 idiomas */
+/* 5 etiquetas legales + logos FB/YT en la HOME: exactamente igual que en ESPAÑOL (PC y móvil) en los 4 idiomas */
 #comp-kes6vqh2 {
   transform: translate(10px, -351px) !important;
   z-index: 6 !important;
@@ -240,35 +240,6 @@
 #ment-legal-preguntes,
 #ment-legal-faq {
   top: -192px !important;
-}
-@media (max-width: 760px) {
-  /* En móvil: logos FB/YT debajo del teléfono 640543626 y encima de las 5 etiquetas legales (sin pisarse) */
-  #comp-kes6vqh2 {
-    width: 90px !important;
-    height: 35px !important;
-    transform: translate(125px, -280px) !important;
-    z-index: 6 !important;
-  }
-  #comp-ketn7rql {
-    transform: translateY(-235px) !important;
-    z-index: 6 !important;
-  }
-  #ment-legal-avis {
-    top: -196px !important;
-  }
-  #ment-legal-cookies {
-    top: -157px !important;
-  }
-  #ment-legal-desistimiento,
-  #ment-legal-desistiment,
-  #ment-legal-withdrawal {
-    top: -118px !important;
-  }
-  #ment-legal-preguntas,
-  #ment-legal-preguntes,
-  #ment-legal-faq {
-    top: -79px !important;
-  }
 }
 #comp-ketn7rql,
 #ment-legal-avis,
