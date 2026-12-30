@@ -215,3 +215,67 @@
     stroke: #ec9712 !important;
   }
 }
+
+/* 5 etiquetas legales en la HOME: misma separación exacta que en ESPAÑOL en los 4 idiomas */
+#comp-ketn7rql {
+  transform: translateY(-348px) !important;
+  z-index: 6 !important;
+}
+#ment-legal-avis {
+  top: -309px !important;
+}
+#ment-legal-cookies {
+  top: -270px !important;
+}
+#ment-legal-desistimiento,
+#ment-legal-desistiment,
+#ment-legal-withdrawal {
+  top: -231px !important;
+}
+#ment-legal-preguntas,
+#ment-legal-preguntes,
+#ment-legal-faq {
+  top: -192px !important;
+}
+#comp-ketn7rql,
+#ment-legal-avis,
+#ment-legal-cookies,
+#ment-legal-desistimiento,
+#ment-legal-desistiment,
+#ment-legal-withdrawal,
+#ment-legal-preguntas,
+#ment-legal-preguntes,
+#ment-legal-faq {
+  left: 50px !important;
+  width: 348px !important;
+  height: 27px !important;
+}
+#comp-ketn7rql a.es7p0F,
+#ment-legal-avis a.es7p0F,
+#ment-legal-cookies a.es7p0F,
+#ment-legal-desistimiento a.es7p0F,
+#ment-legal-desistiment a.es7p0F,
+#ment-legal-withdrawal a.es7p0F,
+#ment-legal-preguntas a.es7p0F,
+#ment-legal-preguntes a.es7p0F,
+#ment-legal-faq a.es7p0F {
+  width: 100% !important;
+  min-width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+#comp-ketn7rql .DZXEL1,
+#ment-legal-avis .DZXEL1,
+#ment-legal-cookies .DZXEL1,
+#ment-legal-desistimiento .DZXEL1,
+#ment-legal-desistiment .DZXEL1,
+#ment-legal-withdrawal .DZXEL1,
+#ment-legal-preguntas .DZXEL1,
+#ment-legal-preguntes .DZXEL1,
+#ment-legal-faq .DZXEL1 {
+  white-space: nowrap !important;
+  text-align: center !important;
+  width: 100% !important;
+}
