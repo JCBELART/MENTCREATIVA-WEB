@@ -242,32 +242,32 @@
   top: -192px !important;
 }
 @media (max-width: 760px) {
-  /* En móvil: logos FB/YT bien separados ARRIBA de las 5 etiquetas legales (sin pisarse) */
+  /* En móvil: logos FB/YT debajo del teléfono 640543626 y encima de las 5 etiquetas legales (sin pisarse) */
   #comp-kes6vqh2 {
     width: 90px !important;
     height: 35px !important;
-    transform: translate(125px, -320px) !important;
+    transform: translate(125px, -280px) !important;
     z-index: 6 !important;
   }
   #comp-ketn7rql {
-    transform: translateY(-270px) !important;
+    transform: translateY(-235px) !important;
     z-index: 6 !important;
   }
   #ment-legal-avis {
-    top: -231px !important;
+    top: -196px !important;
   }
   #ment-legal-cookies {
-    top: -192px !important;
+    top: -157px !important;
   }
   #ment-legal-desistimiento,
   #ment-legal-desistiment,
   #ment-legal-withdrawal {
-    top: -153px !important;
+    top: -118px !important;
   }
   #ment-legal-preguntas,
   #ment-legal-preguntes,
   #ment-legal-faq {
-    top: -114px !important;
+    top: -79px !important;
   }
 }
 #comp-ketn7rql,
