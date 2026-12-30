@@ -1,6 +1,6 @@
 /* ==========================================================================
    MENT CREATIVA — Adaptación móvil con la MISMA maquetación exacta de PC
-   Escala proporcionalmente el lienzo de 980px sin desordenar textos ni imágenes.
+   Cargada al FINAL de cada página para ganar siempre sobre estilos inline.
    Escritorio (>= 761px) 100% intacto.
    ========================================================================== */
 
@@ -8,6 +8,46 @@
 #ment-mobile-drawer,
 #ment-mobile-backdrop {
   display: none !important;
+}
+
+/* Vídeo de Impresión 3D: centrado, ancho completo y sin los 3 puntos grises */
+#comp-k9o2mtxp {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  left: 0 !important;
+  right: 0 !important;
+  overflow: hidden !important;
+}
+#comp-k9o2mtxp nav.hImYkx,
+#comp-k9o2mtxp .hImYkx,
+#comp-k9o2mtxp a.v1smN8 {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+#comp-k9o2mu0l,
+#bgLayers_comp-k9o2mu0l,
+#bgMedia_comp-k9o2mu0l,
+#videoContainer_comp-k9o2mu0l,
+#comp-k9o2mu0l video {
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  left: 0 !important;
+  right: 0 !important;
+  margin: 0 auto !important;
+  transform: none !important;
+}
+#comp-k9o2mu0l_video {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
 }
 
 @media (max-width: 760px) {
@@ -58,25 +98,15 @@
     padding: 0 !important;
     transform-origin: top left !important;
     overflow: visible !important;
-    /* Deshacer el text-align:center global del antiguo #ment-mobile-layout */
     text-align: initial !important;
   }
 
-  /* Restaurar alineación original de PC dentro de masterPage */
   #SITE_CONTAINER #masterPage * {
     text-align: inherit;
   }
 
-  /* Asegurar que el header de PC se ve completo */
   #SITE_HEADER_WRAPPER,
-  #SITE_HEADER {
-    display: block !important;
-    visibility: visible !important;
-    width: 980px !important;
-    min-width: 980px !important;
-  }
-
-  /* Deshacer los overrides de imagen/botón que movían cosas en el antiguo #ment-mobile-layout */
+  #SITE_HEADER,
   #SITE_CONTAINER #PAGES_CONTAINER,
   #SITE_CONTAINER #SITE_PAGES,
   #SITE_CONTAINER #SITE_FOOTER_WRAPPER,
@@ -87,7 +117,13 @@
     overflow: visible !important;
   }
 
-  /* Mantener oculto "¡Gracias por tu mensaje!" hasta que se envíe el formulario */
+  #SITE_HEADER_WRAPPER,
+  #SITE_HEADER {
+    display: block !important;
+    visibility: visible !important;
+  }
+
+  /* Mantener oculto "¡Gracias por tu mensaje!" hasta que se envíe */
   #comp-k9nwgnbn,
   #comp-k9o0zodz,
   #comp-k9o26hek {
@@ -97,7 +133,7 @@
     visibility: visible !important;
   }
 
-  /* Evitar que el banner de cookies se encoja con el lienzo; siempre 100% pantalla */
+  /* Banner de cookies a ancho completo y legible */
   #ment-cookie-banner {
     left: 0 !important;
     right: 0 !important;
@@ -120,21 +156,22 @@
     padding: 6px 10px !important;
   }
 
-  /* Botones flotantes limpios abajo a la derecha sin tapar el contenido */
+  /* 3. Botón WhatsApp y flecha naranja SIEMPRE ordenados (flecha ENCIMA) */
   :root {
-    --mc-float-base: 12px;
+    --mc-float-base: 14px;
   }
   body.ment-cookie-visible {
-    --mc-float-base: calc(var(--mc-h, 150px) + 12px) !important;
+    --mc-float-base: calc(var(--mc-h, 150px) + 14px) !important;
   }
-  #ment-call-cta {
+  html body #ment-call-cta {
     display: none !important;
   }
-  #ment-whatsapp-cta {
+  html body #ment-whatsapp-cta {
     position: fixed !important;
     left: auto !important;
     right: 12px !important;
-    bottom: calc(var(--mc-float-base, 12px) + env(safe-area-inset-bottom, 0px)) !important;
+    top: auto !important;
+    bottom: calc(var(--mc-float-base, 14px) + env(safe-area-inset-bottom, 0px)) !important;
     width: 50px !important;
     height: 50px !important;
     padding: 0 !important;
@@ -146,17 +183,19 @@
     justify-content: center !important;
     z-index: 2147483000 !important;
   }
-  #ment-whatsapp-cta .ment-wa-label {
+  html body #ment-whatsapp-cta .ment-wa-label {
     display: none !important;
   }
-  #mentBackToTop {
+  html body #mentBackToTop {
     position: fixed !important;
     left: auto !important;
     right: 15px !important;
-    bottom: calc(var(--mc-float-base, 12px) + env(safe-area-inset-bottom, 0px) + 66px) !important;
+    top: auto !important;
+    bottom: calc(var(--mc-float-base, 14px) + env(safe-area-inset-bottom, 0px) + 64px) !important;
     width: 44px !important;
     height: 44px !important;
     margin: 0 !important;
+    padding: 0 !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -170,19 +209,9 @@
     pointer-events: auto !important;
     z-index: 2147482999 !important;
   }
-  #mentBackToTop svg {
+  html body #mentBackToTop svg {
     width: 22px !important;
     height: 22px !important;
     stroke: #ec9712 !important;
-  }
-
-  /* Vídeo de Impresión 3D visible y reproducible en móvil */
-  #comp-k9o2mu0l_video {
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
   }
 }
