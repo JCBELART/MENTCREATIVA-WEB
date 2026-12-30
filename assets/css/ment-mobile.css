@@ -216,7 +216,7 @@
   }
 }
 
-/* 5 etiquetas legales + logos FB/YT en la HOME: exactamente igual que en ESPAÑOL (PC y móvil) en los 4 idiomas */
+/* 5 etiquetas legales + logos FB/YT en la HOME: exactamente igual que el ESPAÑOL original (a2c5d30) en los 4 idiomas */
 #comp-kes6vqh2 {
   transform: translate(10px, -351px) !important;
   z-index: 6 !important;
@@ -240,6 +240,48 @@
 #ment-legal-preguntes,
 #ment-legal-faq {
   top: -192px !important;
+}
+@media (max-width: 760px) {
+  #comp-kes6vqh2 {
+    width: 90px !important;
+    height: 35px !important;
+    transform: translate(125px, -280px) !important;
+    z-index: 6 !important;
+  }
+  #comp-kes6vqh2 .tN_ggS {
+    gap: 12px !important;
+  }
+  #comp-kes6vqh2 .re13Ik {
+    margin-inline: 0 !important;
+  }
+  #comp-kes6vqh2 a,
+  #comp-kes6vqh2 img,
+  #comp-kes6vqh2 li {
+    width: 35px !important;
+    height: 35px !important;
+    min-width: 35px !important;
+    min-height: 35px !important;
+  }
+  #comp-ketn7rql {
+    transform: translateY(-322px) !important;
+    z-index: 6 !important;
+  }
+  #ment-legal-avis {
+    top: -283px !important;
+  }
+  #ment-legal-cookies {
+    top: -244px !important;
+  }
+  #ment-legal-desistimiento,
+  #ment-legal-desistiment,
+  #ment-legal-withdrawal {
+    top: -205px !important;
+  }
+  #ment-legal-preguntas,
+  #ment-legal-preguntes,
+  #ment-legal-faq {
+    top: -166px !important;
+  }
 }
 #comp-ketn7rql,
 #ment-legal-avis,
