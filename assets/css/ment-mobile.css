@@ -217,6 +217,10 @@
 }
 
 /* 5 etiquetas legales en la HOME: misma separación exacta que en ESPAÑOL en los 4 idiomas */
+#comp-kes6vqh2 {
+  transform: translate(10px, -351px) !important;
+  z-index: 6 !important;
+}
 #comp-ketn7rql {
   transform: translateY(-348px) !important;
   z-index: 6 !important;
@@ -236,6 +240,35 @@
 #ment-legal-preguntes,
 #ment-legal-faq {
   top: -192px !important;
+}
+@media (max-width: 760px) {
+  /* En móvil: logos FB/YT bien separados ARRIBA de las 5 etiquetas legales (sin pisarse) */
+  #comp-kes6vqh2 {
+    width: 90px !important;
+    height: 35px !important;
+    transform: translate(125px, -320px) !important;
+    z-index: 6 !important;
+  }
+  #comp-ketn7rql {
+    transform: translateY(-270px) !important;
+    z-index: 6 !important;
+  }
+  #ment-legal-avis {
+    top: -231px !important;
+  }
+  #ment-legal-cookies {
+    top: -192px !important;
+  }
+  #ment-legal-desistimiento,
+  #ment-legal-desistiment,
+  #ment-legal-withdrawal {
+    top: -153px !important;
+  }
+  #ment-legal-preguntas,
+  #ment-legal-preguntes,
+  #ment-legal-faq {
+    top: -114px !important;
+  }
 }
 #comp-ketn7rql,
 #ment-legal-avis,
