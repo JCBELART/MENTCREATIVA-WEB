@@ -135,8 +135,8 @@
     left: auto !important;
     right: 12px !important;
     bottom: calc(var(--mc-float-base, 12px) + env(safe-area-inset-bottom, 0px)) !important;
-    width: 48px !important;
-    height: 48px !important;
+    width: 50px !important;
+    height: 50px !important;
     padding: 0 !important;
     border-radius: 50% !important;
     transform: none !important;
@@ -153,10 +153,36 @@
     position: fixed !important;
     left: auto !important;
     right: 15px !important;
-    bottom: calc(var(--mc-float-base, 12px) + env(safe-area-inset-bottom, 0px) + 58px) !important;
-    width: 42px !important;
-    height: 42px !important;
+    bottom: calc(var(--mc-float-base, 12px) + env(safe-area-inset-bottom, 0px) + 66px) !important;
+    width: 44px !important;
+    height: 44px !important;
     margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: rgba(10, 10, 10, 0.9) !important;
+    border: 2px solid #ec9712 !important;
+    color: #ec9712 !important;
+    border-radius: 50% !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    pointer-events: auto !important;
     z-index: 2147482999 !important;
+  }
+  #mentBackToTop svg {
+    width: 22px !important;
+    height: 22px !important;
+    stroke: #ec9712 !important;
+  }
+
+  /* Vídeo de Impresión 3D visible y reproducible en móvil */
+  #comp-k9o2mu0l_video {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
   }
 }

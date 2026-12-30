@@ -111,14 +111,33 @@
     });
   }
 
+  function initBackToTopAndVideo() {
+    var btt = document.getElementById('mentBackToTop');
+    if (btt && !btt.dataset.mentBttBound) {
+      btt.dataset.mentBttBound = '1';
+      btt.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+    var vid = document.getElementById('comp-k9o2mu0l_video');
+    if (vid) {
+      vid.muted = true;
+      vid.playsInline = true;
+      var p = vid.play && vid.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+  }
+
   fitDesktopLayout();
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
       fitDesktopLayout();
       initContactForms();
+      initBackToTopAndVideo();
     });
   } else {
     initContactForms();
+    initBackToTopAndVideo();
   }
   window.addEventListener('load', fitDesktopLayout);
   window.addEventListener('resize', fitDesktopLayout);
